@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>a little something for you</title>
+  <meta name="description" content="a little birthday portal, made with love.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#bcd8ea">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><radialGradient id='g' cx='.35' cy='.3'><stop offset='0' stop-color='%23fff'/><stop offset='.35' stop-color='%23ff9cc2'/><stop offset='1' stop-color='%23e0306b'/></radialGradient></defs><circle cx='50' cy='50' r='46' fill='url(%23g)'/></svg>">
+  <link rel="preload" href="fonts/exo-2-latin-900-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/silkscreen-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="gift.js"></script>
+</head>
+<body>
+
+<!-- 1. splash -->
+<section class="splash" id="splash" aria-label="Welcome">
+  <div class="splash-in">
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="splash-pic">
+      <img id="splashImg" alt="">
+      <span class="sticker" id="splashDate"></span>
+    </div>
+    <h1 class="logo-text big" id="splashLogo"></h1>
+    <p class="splash-sub" id="splashSub"></p>
+    <div class="loader">
+      <div class="loader-top"><span>LOADING MEMORIES...</span><span id="loadPct">0%</span></div>
+      <div class="bar"><div class="bar-fill" id="barFill"></div></div>
+    </div>
+    <button class="enter" id="enterBtn" type="button" disabled>[ ENTER ]</button>
+    <p class="fine">best viewed at 1024&times;768<br>&copy; 2001&ndash;<span class="yr"></span> <span class="siteName"></span></p>
+  </div>
+</section>
+
+<!-- 2. portal -->
+<div class="page" id="page" hidden>
+  <div class="wrap">
+    <div class="topline">
+      <span>welcome, <b id="welcomeName"></b>! &nbsp;|&nbsp; <a href="#guestbook">sign the guestbook</a> &nbsp;|&nbsp; <a href="#letter">read the letter</a></span>
+      <span>last updated: <span id="updated"></span> &middot; <b class="new">NEW!</b></span>
+    </div>
+
+    <header class="head">
+      <a href="#top" class="logo" aria-label="Back to top">
+        <span class="orb" aria-hidden="true"></span>
+        <span class="logo-text siteName"></span>
+        <span class="ver">v2.6</span>
+      </a>
+      <div class="counter" aria-label="Visitor counter">
+        <span class="k">TODAY</span><span class="v pink" id="cToday"></span>
+        <span class="k sep">TOTAL</span><span class="v blue" id="cTotal"></span>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="Main">
+      <a href="#top" class="t-pink">home</a>
+      <a href="#letter" class="t-blue">letter</a>
+      <a href="#albums" class="t-green">albums</a>
+      <a href="#guestbook" class="t-yellow">guestbook</a>
+    </nav>
+
+    <section class="banner" id="top" aria-label="Happy birthday">
+      <div class="banner-grid" id="bannerGrid"></div>
+      <div class="sidetabs">
+        <a href="#letter" class="s-pink">LETTER</a>
+        <a href="#albums" class="s-blue">ALBUMS</a>
+        <a href="#guestbook" class="s-yellow">WISHES</a>
+      </div>
+    </section>
+
+    <div class="ticker" aria-label="News"><b>HOT&gt;&gt;</b><div class="ticker-win"><span class="ticker-run" id="ticker"></span></div></div>
+
+    <div class="cols">
+      <aside class="col-l">
+        <div class="panel">
+          <div class="label">the birthday girl</div>
+          <div class="pad profile">
+            <img id="profPhoto" alt="">
+            <div class="prof-name" id="profName"></div>
+            <dl id="profLines"></dl>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="label">site stats</div>
+          <div class="pad stats" id="stats"></div>
+        </div>
+      </aside>
+
+      <section class="panel board" id="letter" aria-label="Letterboard">
+        <div class="board-head"><span>letterboard</span><span id="letterCount"></span></div>
+        <div class="pad" id="posts"></div>
+      </section>
+
+      <aside class="panel" id="albums" aria-label="Photo archive">
+        <div class="label">photo archive</div>
+        <div class="pad archive" id="archive"></div>
+        <div class="tip">tip: click an album to open the slideshow</div>
+      </aside>
+    </div>
+
+    <section class="panel latest" aria-label="Latest photos">
+      <div class="latest-head"><h2>latest photos</h2><button type="button" class="linkbtn" id="viewAll">view all &gt;&gt;</button></div>
+      <div class="thumbs" id="thumbs"></div>
+    </section>
+
+    <section class="guest" id="guestbook" aria-label="Guestbook">
+      <div class="guest-head"><h2>guestbook</h2><span id="gbCount"></span></div>
+      <form class="sign" id="signForm" method="POST" hidden>
+        <p class="sign-note">you're signing before the birthday! your wish will show up on the site.</p>
+        <div class="sign-row">
+          <input name="name" id="gbName" required maxlength="30" placeholder="your name" aria-label="Your name">
+          <input name="wish" id="gbWish" required maxlength="200" placeholder="leave a birthday wish..." aria-label="Your wish">
+          <button type="submit" class="send">sign</button>
+        </div>
+        <input type="hidden" name="_subject" id="gbSubject">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_template" value="table">
+        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="sign-status" id="signStatus" role="status"></p>
+      </form>
+      <ol class="entries" id="entries"></ol>
+    </section>
+
+    <footer class="foot">
+      <a href="#top">home</a> | <a href="#letter">letter</a> | <a href="#albums">albums</a> | <a href="#guestbook">guestbook</a><br>
+      &copy; 2001&ndash;<span class="yr"></span> <span class="siteName"></span> &middot; made with love by <span id="footFrom"></span> &middot; best viewed at 1024&times;768
+    </footer>
+  </div>
+</div>
+
+<!-- 3. slideshow window -->
+<div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-labelledby="vTitle">
+  <div class="win">
+    <div class="win-bar"><span id="vTitle"></span><button type="button" class="x" id="vClose" aria-label="Close">&times;</button></div>
+    <div class="win-body">
+      <img id="vImg" alt="">
+      <p class="v-cap" id="vCap"></p>
+      <div class="v-nav">
+        <button type="button" class="vbtn" id="vPrev">&lt;&lt; prev</button>
+        <span id="vNum"></span>
+        <button type="button" class="vbtn" id="vNext">next &gt;&gt;</button>
+      </div>
+      <div class="v-strip" id="vStrip"></div>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
